@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essencial para Mobile-First: faz a largura da página seguir a largura real da tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>Verificador de Paridade</title>
+</head>
+<body class="body">
+
+    <h1 class="titulo">Verificador de paridade de números</h1>
+
+    <main class="bloco_principal">
+        <p class="instrucao" id="instrucao">Escolha um número para verificar paridade</p>
+        
+        <!-- inputmode="numeric" ajuda o navegador mobile a abrir o teclado de números -->
+        <input class="input" type="number" inputmode="numeric" id="numero" placeholder="Digite um número">
+        
+        <div class="bloco_botoes">
+            <button class="botao" id="verificar" onclick="verificar()">Verificar</button>
+            <button class="botao" id="resetar" onclick="resetar()">Limpar</button>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p class="rodape_texto">Desenvolvido por Getinho</p>
+        <p class="rodape_texto">04/12/26</p>
+        
+        <div class="rodape_redes">
+            <div class="git">
+                <a href="https://github.com/Getinho" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <img class="rodape_logo" src="img/git-icon-logo.svg" alt="Logo do GitHub">
+            </div>
+            <div class="linkedin">
+                <a href="https://www.linkedin.com/in/getinho" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <img class="rodape_logo" src="img/linkedin-logo.svg" alt="Logo do LinkedIn">
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

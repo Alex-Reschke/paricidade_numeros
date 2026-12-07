@@ -1,0 +1,233 @@
+/* ==========================================================================
+   PASSO 1: RESET E CONFIGURAÇÃO BASE
+   Remove margens padrão do navegador e facilita o cálculo de tamanhos.
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* ==========================================================================
+   PASSO 2: ESTRUTURA PRINCIPAL (STICKY FOOTER COM FLEXBOX)
+   Organiza a página em coluna e garante altura mínima de 100% da tela.
+   ========================================================================== */
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   PASSO 3: CABEÇALHO E ÁREA CENTRAL (ESTILO PADRÃO = CELULAR)
+   No mobile, priorizamos áreas de toque confortáveis e elementos fluidos.
+   ========================================================================== */
+.titulo {
+  text-align: center;
+  font-size: 1.75rem; /* Tamanho legível para telas pequenas */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 32px;
+  padding: 0 20px;
+}
+
+.bloco_principal {
+  flex: 1; /* Ocupa todo o espaço restante e empurra o rodapé para o fim */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px; /* Evita que fique esticado demais em telas médias */
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.instrucao {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* No celular, o input ocupa 100% da largura disponível do container */
+.input {
+  width: 100%;
+  padding: 14px 18px; /* Padding maior facilita o toque com o dedo */
+  border: 1px solid #334155;
+  border-radius: 999px;
+  font-size: 1rem;
+  text-align: center;
+  color: #0f172a;
+  background-color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: #64748b;
+}
+
+.input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* ==========================================================================
+   PASSO 4: BOTÕES NO MOBILE
+   No celular, botões empilhados (coluna) com largura total são mais fáceis
+   de clicar com o polegar.
+   ========================================================================== */
+.bloco_botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.botao {
+  width: 100%;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.botao:active {
+  transform: scale(0.98);
+}
+
+#verificar {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+#verificar:hover {
+  background-color: #2563eb;
+}
+
+#resetar {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+#resetar:hover {
+  background-color: #475569;
+}
+
+/* ==========================================================================
+   PASSO 5: RODAPÉ NO MOBILE
+   Empilhado verticalmente e centralizado para caber sem apertar textos.
+   ========================================================================== */
+.rodape {
+  background-color: #1e293b;
+  border-top: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.rodape_redes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.git,
+.linkedin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.git a,
+.linkedin a {
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.git a:hover,
+.linkedin a:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.rodape_logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  filter: invert(1) brightness(0.9);
+}
+
+/* ==========================================================================
+   PASSO 6: MEDIA QUERY (TABLETS E DESKTOPS: >= 600px)
+   Aqui adaptamos apenas o que precisa mudar quando há mais espaço horizontal.
+   ========================================================================== */
+@media (min-width: 600px) {
+  .titulo {
+    font-size: 2.5rem;
+    margin-top: 48px;
+  }
+
+  .instrucao {
+    font-size: 1.15rem;
+  }
+
+  /* O input deixa de ocupar 100% e ganha uma largura fixa elegante */
+  .input {
+    width: 260px;
+    padding: 12px 18px;
+  }
+
+  /* Os botões ficam lado a lado (linha) em vez de empilhados */
+  .bloco_botoes {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+  }
+
+  .botao {
+    width: auto;
+    padding: 10px 24px;
+    border-radius: 10px;
+  }
+
+  .botao:hover {
+    transform: translateY(-1px);
+  }
+
+  /* O rodapé passa de coluna para linha distribuída */
+  .rodape {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 16px 32px;
+  }
+
+  .rodape_redes {
+    flex-direction: row;
+    gap: 20px;
+    margin-top: 0;
+  }
+}
