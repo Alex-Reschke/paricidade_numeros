@@ -1,23 +1,18 @@
 
+function inserir() {
+    let numero = parseInt(document.getElementById("numero").value);
+    const bloco = [];
 
-
-function verificar() {
-    let numeroEntrada = document.getElementById("numero").value;
-
-    if(numeroEntrada ==="") {
-    document.getElementById("instrucao").innerHTML = "insira um valor válido";
-} 
-
-
-    if (numeroEntrada%2 ==0) {
-        document.getElementById("instrucao").innerHTML = "O numero é par";
-    } else {
-        document.getElementById("instrucao").innerHTML = "O numero é impar";
+    for (i = 0; i <= 10; i++) {
+        let resultado = parseInt(numero * i);
+        bloco.push(resultado);
+        document.getElementById("instrucao").textContent = bloco;
     }
+    
 }
 
-function resetar() {
-    document.getElementById("instrucao").innerHTML = "Escolha um número para verificar paricidade";
-    document.getElementById("numero").value = "";
+function reiniciar (){
+    document.getElementById("instrucao").textContent = "Escolha um número para gerar a tabuada";
+
 
 }
